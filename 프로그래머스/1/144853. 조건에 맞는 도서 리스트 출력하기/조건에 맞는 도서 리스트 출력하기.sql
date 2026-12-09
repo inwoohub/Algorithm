@@ -1,0 +1,9 @@
+# BOOK 테이블 있음
+# 인문이라는 카테고리 찾아서 ID와 출판일 출력
+# 출판일 기준 오름차순 정렬
+
+SELECT B.BOOK_ID, B.PUBLISHED_DATE
+FROM BOOK B
+WHERE CATEGORY = '인문'
+    AND B.PUBLISHED_DATE LIKE '2021%'
+ORDER BY B.PUBLISHED_DATE ASC;
