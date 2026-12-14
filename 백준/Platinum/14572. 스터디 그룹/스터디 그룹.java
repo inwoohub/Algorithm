@@ -6,7 +6,6 @@ public class Main {
     static int N, K, D; // N : 학생의 수, K : 알고리즘의 수, D : 실력 편차
     static ArrayList<Student> list; // 학생들의 실력과 알고리즘 리스트
     static int[] algorithm; // [알고리즘 번호] 해당 알고리즘을 아는 스터디 그룹에 속한 학생 수
-    static int[][] student; // [학생 번호][알고리즘 번호] : 1이라면 해당 알고리즘을 알고있음
 
     public static void main(String[] args) throws IOException {
         /* 입력값 세팅 */
@@ -30,10 +29,8 @@ public class Main {
             Student rightStu = list.get(right);
 
             // 3-1. 새로 들어온 학생의 알고리즘 추가
-            for(int i=0; i<=K; i++){
-                if( student[rightStu.number][i] == 1 ) {
-                    algorithm[i]++;
-                }
+            for(int algo : list.get(right).algorithm) {
+                algorithm[algo]++;
             }
             
             // 3-2. 실력 편차가 D 초과인 경우 (그룹원 제거 필요)
@@ -41,12 +38,8 @@ public class Main {
                 while(left < right) {
                     Student leftStuB = list.get(left); // 조회
                     if( rightStu.skill - leftStuB.skill > D ) {
-                        if(leftStuB.known > 0 ) {
-                            for(int i=1; i<=K; i++) {
-                                if( student[leftStuB.number][i] == 1) {
-                                    algorithm[i]--; // 알고있던 알고리즘 제거
-                                }
-                            }
+                        for(int algo : leftStuB.algorithm) {
+                            algorithm[algo]--;
                         }
                         left++; // 좌측 그룹원 제거
                     } else {
@@ -89,36 +82,31 @@ public class Main {
         D = Integer.parseInt(st.nextToken());
         algorithm = new int[K+1];
         list = new ArrayList<>();
-        student = new int[N][K+1];
 
         for(int i=0; i<N; i++){
             st = new StringTokenizer(br.readLine());
             int M = Integer.parseInt(st.nextToken()); // 학생 i의 알고있는 알고리즘 수
             int d = Integer.parseInt(st.nextToken()); // 학생 i의 실력
             st = new StringTokenizer(br.readLine());
-            for(int j=0; j<M; j++){
-                int algo = Integer.parseInt(st.nextToken()); // 알고있는 알고리즘
-                student[i][algo] = 1;
+            ArrayList<Integer> algorithmList = new ArrayList<>();
+            if( 0 < M ) {
+                for(int j=0; j<M; j++){
+                    int algo = Integer.parseInt(st.nextToken()); // 알고있는 알고리즘
+                    algorithmList.add(algo);
+                }
             }
-            // if( 0 < M ){
-            //     st = new StringTokenizer(br.readLine());
-            //     for(int j=0; j<M; j++){
-            //         int algo = Integer.parseInt(st.nextToken()); // 알고있는 알고리즘
-            //         student[i][algo] = 1;
-            //     }
-            // }
-            list.add(new Student(i, d, M));
+            list.add(new Student(i, d, algorithmList));
         }
     }
 
     static class Student {
         int number; // 학생 고유 번호
         int skill;  // 학생 실력
-        int known;  // 알고있는 알고리즘 수
-        Student(int number, int skill, int known) {
+        ArrayList<Integer> algorithm; // 학생 알고리즘 리스트
+        Student(int number, int skill, ArrayList<Integer> algorithmList) {
             this.number = number;
             this.skill = skill;
-            this.known = known;
+            this.algorithm = algorithmList;
         }
     }
 }
