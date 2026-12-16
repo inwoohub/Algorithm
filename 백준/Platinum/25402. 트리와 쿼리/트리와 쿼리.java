@@ -26,7 +26,7 @@ public class Main {
             st = new StringTokenizer(br.readLine());
             K = Integer.parseInt(st.nextToken());
             arr = new int[K];
-            int answer = 0;
+            long answer = 0;
             int next;
             int total;
 
