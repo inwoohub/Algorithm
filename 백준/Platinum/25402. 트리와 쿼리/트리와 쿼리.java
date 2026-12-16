@@ -28,8 +28,8 @@ public class Main {
             K = Integer.parseInt(st.nextToken());
             arr = new int[K];
             long answer = 0;
+            long total;
             int next;
-            int total;
 
             for(int i=0; i<K; i++){
                 arr[i] = Integer.parseInt(st.nextToken());
@@ -49,7 +49,7 @@ public class Main {
                 int p = find(node);
                 if(visited[p]) continue;
                 visited[p] = true;
-                total = child[p];
+                total = 1L * child[p];
                 answer += (total*(total-1)/2);
             }
             sb.append(answer+"\n");
