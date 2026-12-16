@@ -16,21 +16,16 @@ public class Main {
     static String search() throws IOException {
         StringBuilder sb = new StringBuilder();
         StringTokenizer st;
-        int K;
-        boolean[] use;
+        boolean[] use = new boolean[N+1];
+        int[] child = new int[N+1];
+        boolean[] visited = new boolean[N+1];
         int[] arr;
-        int[] child;
-        boolean[] visited;
-
-        ArrayList<Integer> network;
+        int K;
 
         for(int TC=0; TC<M; TC++){
             st = new StringTokenizer(br.readLine());
             K = Integer.parseInt(st.nextToken());
-            use = new boolean[N+1];
             arr = new int[K];
-            child = new int[N+1];
-            visited = new boolean[N+1];
             int answer = 0;
             int next;
             int total;
@@ -40,6 +35,7 @@ public class Main {
                 arr[i] = Integer.parseInt(st.nextToken());
                 use[ arr[i] ] = true;
             }
+
             for(int i=0; i<=N; i++){
                 parent[i] = i;
             }
@@ -61,6 +57,12 @@ public class Main {
                 answer += (total*(total-1)/2);
             }
             sb.append(answer+"\n");
+            
+            for(int i=0; i<K; i++){
+                use[arr[i]] = false;
+                visited[arr[i]] = false;
+                child[arr[i]] = 1;
+            }
         }
 
         return sb.toString();
