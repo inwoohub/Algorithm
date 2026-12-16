@@ -4,7 +4,8 @@ import java.util.*;
 public class Main {
 
     static int N, M;
-    static ArrayList<Integer>[] list;
+    static ArrayList<Integer>[] tree;
+    static int[] parent;
     static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
     public static void main(String[] args) throws IOException {
@@ -16,66 +17,70 @@ public class Main {
         StringBuilder sb = new StringBuilder();
         StringTokenizer st;
         int K;
-        boolean[] use; // 원소 표기 용도
-        int[] arr; // 원소
-        boolean[] visited; // 방문 표기
+        boolean[] use;
+        int[] arr;
+        int[] child;
+        boolean[] visited;
+
         ArrayList<Integer> network;
 
         for(int TC=0; TC<M; TC++){
-            // 1. K 및 arr 세팅
             st = new StringTokenizer(br.readLine());
             K = Integer.parseInt(st.nextToken());
             use = new boolean[N+1];
-            visited = new boolean[N+1];
             arr = new int[K];
+            child = new int[N+1];
+            visited = new boolean[N+1];
+            int answer = 0;
+            int next;
+            int total;
+
+            Arrays.fill(child, 1);
             for(int i=0; i<K; i++){
                 arr[i] = Integer.parseInt(st.nextToken());
-                use[ arr[i] ] = true; // 사용 표기
+                use[ arr[i] ] = true;
+            }
+            for(int i=0; i<=N; i++){
+                parent[i] = i;
             }
 
-            // 2. arr 배열에 있는 원소를 가지고 네트워크 만들기
-            network = new ArrayList<>();
-            for(int i=0; i<arr.length; i++){
-                int count = 0;
-                
-                // 2-1. 이미 해당 원소 네트워크에 포함된 경우 패스
-                if(visited[arr[i]]) continue;
-
-                // 2-2. 첫 방문 시 해당 원소로부터 bfs 탐색
-                ArrayDeque<Integer> q = new ArrayDeque<>();
-                q.offer(arr[i]);
-                visited[arr[i]] = true;
-                count++;
-                while(!q.isEmpty()){
-                    int cur = q.poll();
-                    for(int next : list[cur]) {
-                        if(!use[next]) continue; // use 배열에 없는 경우 넘어가기
-                        if(visited[next]) continue; // 이미 방문한 경우 넘어가기
-                        visited[next] = true; // 방문 처리
-                        count++; // 네트워크에 개수 증가
-                        q.offer(next);
-                    }
-                }
-                
-                // 2-3. 네트워크에 추가하기
-                network.add(count);
+            for(int cur : arr) {
+                if(!use[cur]) continue;
+                if(tree[cur].size() == 0) continue;
+                next = tree[cur].get(0);
+                if(!use[next]) continue;
+                parent[cur] = find(next);
+                child[parent[cur]] += child[cur];
             }
-            // 3. 네트워크에서 꺼내서 값 구하기
-            int answer = 0;
-            for(int net : network) {
-                answer = answer + (net * (net-1) / 2 );
+
+            for(int node : arr) {
+                int p = find(node);
+                if(visited[p]) continue;
+                visited[p] = true;
+                total = child[p];
+                answer += (total*(total-1)/2);
             }
             sb.append(answer+"\n");
         }
+
         return sb.toString();
+    }
+
+    static int find(int A) {
+        if(parent[A] == A) {
+            return A;
+        }
+        return parent[A] = find(parent[A]);
     }
 
     static void init() throws IOException {
         StringTokenizer st;
         N = Integer.parseInt(br.readLine());
-        list = new ArrayList[N+1];
+        ArrayList<Integer>[] list = new ArrayList[N+1];
+        tree = new ArrayList[N+1];
         for(int i=0; i<=N; i++){
             list[i] = new ArrayList<>();
+            tree[i] = new ArrayList<>();
         }
         int A;
         int B;
@@ -87,5 +92,22 @@ public class Main {
             list[B].add(A);
         }
         M = Integer.parseInt(br.readLine());
+        parent = new int[N+1];
+        for(int i=1; i<=N; i++){
+            parent[i] = i;
+        }
+        Queue<Integer> q = new ArrayDeque<>();
+        boolean[] check = new boolean[N+1];
+        check[1] = true;
+        q.offer(1);
+        while(!q.isEmpty()) {
+            int cur = q.poll();
+            for(int next : list[cur]) {
+                if(check[next]) continue;
+                check[next] = true;
+                q.offer(next);
+                tree[next].add(cur);
+            }
+        }
     }
 }
