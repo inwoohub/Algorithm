@@ -21,6 +21,7 @@ public class Main {
         boolean[] visited = new boolean[N+1];
         int[] arr;
         int K;
+        Arrays.fill(child, 1);
 
         for(int TC=0; TC<M; TC++){
             st = new StringTokenizer(br.readLine());
@@ -30,7 +31,6 @@ public class Main {
             int next;
             int total;
 
-            Arrays.fill(child, 1);
             for(int i=0; i<K; i++){
                 arr[i] = Integer.parseInt(st.nextToken());
                 use[ arr[i] ] = true;
