@@ -26,7 +26,7 @@ public class Main {
             st = new StringTokenizer(br.readLine());
             K = Integer.parseInt(st.nextToken());
             arr = new int[K];
-            long answer = 0;
+            int answer = 0;
             int next;
             int total;
 
@@ -34,10 +34,6 @@ public class Main {
             for(int i=0; i<K; i++){
                 arr[i] = Integer.parseInt(st.nextToken());
                 use[ arr[i] ] = true;
-            }
-
-            for(int i=0; i<=N; i++){
-                parent[i] = i;
             }
 
             for(int cur : arr) {
@@ -62,6 +58,7 @@ public class Main {
                 use[arr[i]] = false;
                 visited[arr[i]] = false;
                 child[arr[i]] = 1;
+                parent[arr[i]] = arr[i];
             }
         }
 
